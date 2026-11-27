@@ -1,0 +1,14 @@
+node_modules
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+coverage
+.vitest-cache
+dist
+build
+*.log
+logs
+tmp
+docs/plans
