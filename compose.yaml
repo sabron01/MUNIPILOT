@@ -8,8 +8,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./data/dump_01_12_2026.sql:/dumps/dump_01_12_2026.sql:ro
-      - ./scripts/docker-init:/docker-entrypoint-initdb.d:ro
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     healthcheck:
@@ -18,14 +16,30 @@ services:
       timeout: 5s
       retries: 10
 
+  database-restore:
+    image: postgres:16.4-alpine
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-project_manager_v2}
+      POSTGRES_USER: ${POSTGRES_USER:-pm_user}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      PGDATABASE: template1
+    volumes:
+      - ./data:/dumps:ro
+      - ./scripts/docker-init/10-import-dump.sh:/restore-latest.sh:ro
+    entrypoint: ["/bin/sh", "/restore-latest.sh"]
+    restart: "no"
+
   app:
     build:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
     depends_on:
-      postgres:
-        condition: service_healthy
+      database-restore:
+        condition: service_completed_successfully
     environment:
       PORT: "3001"
       DATABASE_URL: postgresql://${POSTGRES_USER:-pm_user}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-project_manager_v2}

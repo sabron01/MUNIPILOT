@@ -31,6 +31,9 @@ body.rtl{direction:rtl}body.rtl .sidebar{right:0;left:auto}body.rtl main{margin-
 @media(max-width:650px){.edit-grid{grid-template-columns:1fr}.edit-grid label.wide{grid-column:auto}}
 
 .kpi-consumption-ring{position:absolute;right:18px;top:48px;width:62px;height:62px;color:#29966b}
+.kpi-annual-consumption-ring{color:#6869a9}
+.annual-consumption-ring-value{transition:stroke-dasharray 1.25s cubic-bezier(.2,.8,.2,1)}
+.kpi-groups .kpi-indigo{padding-right:92px}
 .kpi-consumption-ring svg{display:block;width:100%;height:100%;overflow:visible}
 .kpi-consumption-ring text{font-size:9px;font-weight:800;fill:#263e56}
 .consumption-ring-value{transition:stroke-dasharray 1.25s cubic-bezier(.2,.8,.2,1)}
@@ -46,7 +49,8 @@ body.rtl{direction:rtl}body.rtl .sidebar{right:0;left:auto}body.rtl main{margin-
 .detail-tab.active{background:#1c4e80;color:#fff}
 .detail-section[hidden]{display:none!important}
 body.rtl .kpi-consumption-ring{right:auto;left:18px}
-@media(max-width:700px){.kpi-consumption-ring{right:10px;top:50px;width:52px;height:52px}body.rtl .kpi-consumption-ring{right:auto;left:10px}}
+body.rtl .kpi-groups .kpi-indigo{padding-right:58px;padding-left:92px}
+@media(max-width:700px){.kpi-consumption-ring{right:10px;top:50px;width:52px;height:52px}body.rtl .kpi-consumption-ring{right:auto;left:10px}.kpi-groups .kpi-indigo{padding-right:76px}body.rtl .kpi-groups .kpi-indigo{padding-right:58px;padding-left:76px}}
 
 /* Dashboard compact layout and KPI drill-down */
 .charts-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -95,7 +99,7 @@ body.rtl .kpi-consumption-ring{right:auto;left:18px}
 .kpi-groups{display:grid;gap:12px;margin:16px 0 20px}
 .kpi-row{display:grid;gap:14px;min-width:0}
 .project-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
-.finance-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.finance-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
 .year-legend{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin:2px 0 8px;font-size:12px;color:var(--muted)}
 .year-legend span{display:flex;align-items:center;gap:7px}
 .year-legend i{display:inline-block;width:17px;height:8px;border-radius:3px}
@@ -124,6 +128,8 @@ body.rtl .kpi-consumption-ring{right:auto;left:18px}
 .kpi-groups .kpi-orange .kpi-icon{background:#fff5e9;color:#d68b3f}
 .kpi-groups .kpi-purple .kpi-icon{background:#f2effa;color:#8874b6}
 .kpi-groups .kpi-navy .kpi-icon{background:#edf1f6;color:#405b7a}
+.kpi-groups .kpi-indigo .kpi-icon{background:#eef0fb;color:#6869a9}
+.kpi-groups .kpi-indigo .progress-track{margin-top:9px}
 .charts-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .charts-grid>.wide-chart,.charts-grid>.compact-chart{grid-column:span 2;grid-row:1;min-width:0}
 .charts-grid>.trend-panel,.charts-grid>article:not(.wide-chart):not(.trend-panel):not(.compact-chart){grid-column:span 3;grid-row:2;min-width:0}
@@ -761,3 +767,210 @@ body.rtl .reallocation-line .rr-funder-consent{text-align:right}
 .trend-legend span{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#53677c}
 .trend-legend i{display:inline-block;width:9px;height:9px;min-width:9px;border-radius:50%}
 [data-project-section]{scroll-margin-top:18px}
+
+
+/* Carte "Projets en retard" : compteur et barre animée inspirés de la maquette fournie */
+.kpi-groups .kpi-late-animated{padding-bottom:16px}
+.kpi-late-animated .late-count-line{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:10px}
+.kpi-groups .kpi-late-animated .late-count-line strong{margin:0;font-size:23px;line-height:1.1;color:#d34b4b}
+.kpi-late-animated .late-count-line small{margin:0;color:#66758a;font-size:12px;font-weight:500}
+.late-progress-track{height:9px;margin:9px 0 7px;border-radius:999px;background:#edf0f3;overflow:hidden}
+.late-progress-track i{display:block;width:0;height:100%;border-radius:inherit;background:#d83232;transition:width 1.15s cubic-bezier(.2,.75,.25,1)}
+.kpi-groups .kpi-late-animated #kLateRate{display:block;margin-top:0;color:#c83d3d;font-size:12px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.late-progress-track i{transition:none}}
+
+
+/* Volet compact des études, filtré par le chapitre budgétaire « Études » */
+.studies-summary{margin:0 0 16px;padding:0;overflow:hidden;border:1px solid #e3e9f1;border-radius:13px;background:#fff;box-shadow:0 3px 12px #243a5308}
+.studies-summary-toggle{width:100%;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:14px 18px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+.studies-heading{display:flex;align-items:center;gap:12px;min-width:0}
+.studies-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#edf3fa;color:#496b8d;font-size:18px;flex:none}
+.studies-heading b{display:block;font-size:14px;color:#25364b}
+.studies-heading small{display:block;margin-top:3px;color:#78879a;font-size:11px}
+.studies-total{display:flex;align-items:baseline;gap:8px;margin-left:auto;white-space:nowrap}
+.studies-total strong{font-size:24px;line-height:1;color:#345d7f}
+.studies-total span{font-size:11px;color:#78879a}
+.studies-chevron{font-size:21px;color:#75869a;transition:transform .2s ease}
+.studies-summary-toggle[aria-expanded="true"] .studies-chevron{transform:rotate(180deg)}
+.studies-details{padding:0 18px 17px;border-top:1px solid #edf0f4}
+.studies-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px 0}
+.studies-status-grid>div{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:8px;background:#f7f9fb}
+.studies-status-grid span{font-size:12px;color:#64748b}.studies-status-grid b{font-size:18px;color:#26384c}
+.studies-bars{display:grid;gap:10px}
+.studies-bar-row{display:grid;grid-template-columns:110px minmax(60px,1fr) 52px;align-items:center;gap:10px;font-size:11px;color:#64748b}
+.studies-bar-row>b{text-align:right;color:#40546a;font-variant-numeric:tabular-nums}
+.studies-bar-track{height:8px;overflow:hidden;border-radius:99px;background:#edf0f3}
+.studies-bar-track i{display:block;width:0;height:100%;border-radius:inherit;background:#688eaf;transition:width 850ms cubic-bezier(.2,.75,.25,1)}
+@media(max-width:560px){.studies-summary-toggle{gap:8px;padding:12px}.studies-heading small{max-width:180px}.studies-total{gap:4px}.studies-total span{white-space:normal;max-width:65px}.studies-status-grid{grid-template-columns:1fr}.studies-bar-row{grid-template-columns:88px minmax(40px,1fr) 45px}}
+@media(prefers-reduced-motion:reduce){.studies-bar-track i,.studies-chevron{transition:none}}
+
+
+/* Infobulle indépendante du cadre KPI pour éviter le rognage par overflow:hidden */
+.overdue-hint{display:block;width:max-content;max-width:100%;margin-top:5px;cursor:pointer;outline-offset:3px}
+.overdue-hint-label{color:#718095;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-size:11px}
+.overdue-tooltip{position:fixed;z-index:9999;width:min(390px,calc(100vw - 24px));max-height:310px;overflow:auto;padding:12px;background:#fff;border:1px solid #d8e1ec;border-radius:10px;box-shadow:0 12px 32px #152b4530;color:#172235;text-align:left}
+.overdue-tooltip-title{font-weight:750;margin-bottom:8px}
+.overdue-project-item{display:block;width:100%;padding:8px 6px;border-top:1px solid #edf1f5;background:transparent;color:inherit;text-align:left;border-radius:4px}
+.overdue-project-item:hover,.overdue-project-item:focus{background:#f2f6fb}
+.overdue-project-item b{display:block;font-size:12px}
+.overdue-project-item small{display:block;color:#63738a;white-space:normal;line-height:1.4}
+.overdue-empty{color:#66768b;font-size:12px}
+
+
+.annual-financial-panel{margin:1.25rem 0;padding:1rem;border:1px solid var(--border,#d8dee8);border-radius:12px;background:var(--surface-soft,#f8fafc)}
+.annual-financial-panel>h4{margin-top:0}
+.annual-financial-panel .detail-grid{margin-bottom:.75rem}
+.annual-financial-panel form{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border,#d8dee8)}
+.annual-financial-panel .form-message{display:block;margin:.5rem 0;color:var(--danger,#b42318)}
+
+
+/* Carte du taux de consommation annuel : bordure colorée et zone de texte distincte de l'anneau */
+.kpi-groups .kpi-indigo{
+  border-top:3px solid #6869a9!important;
+  padding-right:104px;
+}
+.kpi-groups .kpi-indigo .kpi-label,
+.kpi-groups .kpi-indigo strong,
+.kpi-groups .kpi-indigo small{
+  max-width:calc(100% - 4px);
+  overflow-wrap:anywhere;
+}
+.kpi-groups .kpi-annual-consumption-ring{
+  right:18px;
+  top:50%;
+  transform:translateY(-50%);
+  width:62px;
+  height:62px;
+}
+body.rtl .kpi-groups .kpi-indigo{
+  padding-right:58px;
+  padding-left:104px;
+}
+body.rtl .kpi-groups .kpi-annual-consumption-ring{
+  right:auto;
+  left:18px;
+}
+@media(max-width:700px){
+  .kpi-groups .kpi-indigo{padding-right:82px}
+  .kpi-groups .kpi-annual-consumption-ring{right:12px;width:54px;height:54px}
+  body.rtl .kpi-groups .kpi-indigo{padding-right:58px;padding-left:82px}
+  body.rtl .kpi-groups .kpi-annual-consumption-ring{right:auto;left:12px}
+}
+
+
+/* Mode réunion : lisibilité du KPI annuel et prévention du chevauchement */
+#meetingPage #meetingKpis .kpi-indigo{
+  min-height:210px;
+  padding-right:124px;
+  padding-bottom:18px;
+}
+#meetingPage #meetingKpis .kpi-indigo .kpi-label,
+#meetingPage #meetingKpis .kpi-indigo strong,
+#meetingPage #meetingKpis .kpi-indigo small{
+  display:block;
+  position:relative;
+  max-width:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.5;
+}
+#meetingPage #meetingKpis .kpi-indigo .kpi-label{margin-bottom:7px;line-height:1.4}
+#meetingPage #meetingKpis .kpi-indigo strong{margin:6px 0 9px;font-size:22px;letter-spacing:0}
+#meetingPage #meetingKpis .kpi-indigo small{font-size:12px;line-height:1.5;margin:8px 0 0;opacity:1;filter:none}
+#meetingPage #meetingKpis .kpi-indigo .kpi-annual-consumption-ring{right:16px;top:50%;transform:translateY(-50%);width:66px;height:66px}
+body.rtl #meetingPage #meetingKpis .kpi-indigo{padding-right:58px;padding-left:124px}
+body.rtl #meetingPage #meetingKpis .kpi-indigo .kpi-annual-consumption-ring{right:auto;left:16px}
+@media(max-width:700px){
+ #meetingPage #meetingKpis .kpi-indigo{min-height:224px;padding-right:104px}
+ #meetingPage #meetingKpis .kpi-indigo .kpi-annual-consumption-ring{right:12px;width:58px;height:58px}
+ #meetingPage #meetingKpis .kpi-indigo small{font-size:11.5px}
+ body.rtl #meetingPage #meetingKpis .kpi-indigo{padding-right:58px;padding-left:104px}
+ body.rtl #meetingPage #meetingKpis .kpi-indigo .kpi-annual-consumption-ring{right:auto;left:12px}
+}
+
+
+/* Mode réunion : lignes descriptives du KPI annuel séparées dans le flux */
+#meetingPage #meetingKpis .kpi-indigo .kpi-annual-details{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  position:relative;
+  z-index:1;
+  width:100%;
+  min-width:0;
+  margin-top:10px;
+}
+#meetingPage #meetingKpis .kpi-indigo .kpi-annual-detail-line{
+  display:block;
+  position:static;
+  width:100%;
+  max-width:100%;
+  margin:0;
+  padding:0;
+  white-space:normal;
+  overflow:visible;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  font-size:12px;
+  line-height:1.55;
+  color:#596b80;
+  opacity:1;
+}
+@media(max-width:700px){
+  #meetingPage #meetingKpis .kpi-indigo .kpi-annual-details{gap:8px;margin-top:9px}
+  #meetingPage #meetingKpis .kpi-indigo .kpi-annual-detail-line{font-size:11.5px;line-height:1.5}
+}
+
+/* Récapitulatif annuel : toutes les colonnes visibles sans défilement horizontal */
+#annualSummaryPage{width:100%;max-width:100%;min-width:0}
+#annualSummaryPage .annual-financial-summary{padding:clamp(10px,1.2vw,18px);min-width:0}
+#annualSummaryPage .panel-head{align-items:center;gap:10px;margin-bottom:10px}
+#annualSummaryPage .panel-head h2{font-size:clamp(14px,1.15vw,17px);line-height:1.3}
+#annualSummaryPage .panel-head .muted{font-size:11px;line-height:1.35}
+#annualSummaryPage #annualSummaryYear{flex:0 0 auto;font-size:clamp(17px,1.5vw,22px);color:#284f73}
+#annualSummaryPage .table-wrap{width:100%;max-width:100%;overflow-x:hidden;overflow-y:visible}
+#annualSummaryPage table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse;font-size:clamp(9px,.76vw,11.5px);line-height:1.3}
+#annualSummaryPage th,#annualSummaryPage td{padding:clamp(5px,.55vw,8px) clamp(3px,.42vw,6px);white-space:normal!important;overflow-wrap:anywhere;word-break:normal;vertical-align:middle}
+#annualSummaryPage thead th{position:sticky;top:0;z-index:2;background:#eef3f8;color:#40556c;text-align:center;font-size:clamp(9px,.72vw,10.5px);line-height:1.25}
+#annualSummaryPage th:nth-child(1),#annualSummaryPage td:nth-child(1){width:6%}
+#annualSummaryPage th:nth-child(2),#annualSummaryPage td:nth-child(2){width:14%;text-align:start}
+#annualSummaryPage th:nth-child(n+3):nth-child(-n+11),#annualSummaryPage td:nth-child(n+3):nth-child(-n+11){width:8%;text-align:center}
+#annualSummaryPage th:nth-child(12),#annualSummaryPage td:nth-child(12){width:8%;text-align:center}
+#annualSummaryPage td.numeric,#annualSummaryPage tfoot th.numeric{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;word-break:break-word}
+#annualSummaryPage tbody tr:nth-child(even){background:#f8fafc}
+#annualSummaryPage tbody td:nth-child(1){font-weight:700;color:#294f72}
+#annualSummaryPage tbody td:nth-child(9){font-weight:650}
+#annualSummaryPage tfoot{position:sticky;bottom:0;z-index:1;background:#eaf0f6}
+#annualSummaryPage tfoot th{font-size:clamp(9px,.72vw,10.5px);font-weight:800;line-height:1.25}
+@media(max-width:1100px){
+ #annualSummaryPage .annual-financial-summary{padding:9px}
+ #annualSummaryPage table{font-size:9px}
+ #annualSummaryPage th,#annualSummaryPage td{padding:5px 3px}
+ #annualSummaryPage thead th{font-size:8.5px}
+}
+@media(max-width:700px){
+ #annualSummaryPage .panel-head{align-items:flex-start}
+ #annualSummaryPage table{font-size:8px}
+ #annualSummaryPage th,#annualSummaryPage td{padding:4px 2px}
+ #annualSummaryPage thead th{font-size:7.5px}
+}
+
+
+/* Annual financial summary: collapsible project details */
+.annual-summary-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.annual-chapter-toggle{display:block;width:100%;padding:9px 10px;text-align:left;border:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.annual-chapter-toggle:hover{text-decoration:underline}
+#annualSummaryRows tr[hidden]{display:none!important}
+
+/* Conservation de la présentation historique avec les colonnes financières réordonnées */
+#annualSummaryPage tbody tr.annual-chapter-row{background:#eef3f8}
+#annualSummaryPage tbody tr.annual-chapter-row>th{padding:7px 9px}
+#annualSummaryPage .annual-chapter-toggle{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;width:100%;padding:7px 8px}
+#annualSummaryPage .annual-chapter-count{display:block;padding-left:20px;font-size:10px;font-weight:500;color:#64748b}
+#annualSummaryPage .annual-chapter-value{font-weight:750;color:#294f72}
+#annualSummaryPage .annual-chapter-coverage{font-size:10px;text-align:center}
+#annualSummaryPage tbody tr.annual-project-row:nth-of-type(even){background:#f8fafc}
+#annualSummaryPage tbody tr.annual-project-row:hover{background:#eef4f9}
+#annualSummaryPage #annualSummaryRows tr[hidden]{display:none!important}
