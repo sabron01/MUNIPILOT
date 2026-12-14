@@ -32,6 +32,20 @@ services:
     entrypoint: ["/bin/sh", "/restore-latest.sh"]
     restart: "no"
 
+  pgadmin:
+    image: dpage/pgadmin4
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@localhost}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in .env}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
   app:
     build:
       context: .
@@ -57,3 +71,4 @@ services:
 
 volumes:
   postgres_data:
+  pgadmin_data:
